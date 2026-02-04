@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Random Number Generator - Test Form</title>
+    <link rel="stylesheet" href="/css/form.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Random Number Generator</h1>
+            <p>Enter your details to generate a random number</p>
+        </div>
+
+        <div id="successMessage" class="success-message">Form submitted successfully!</div>
+
+        <form id="mainForm" name="generatorForm">
+            <div class="form-group">
+                <label for="idNumber">ID Number</label>
+                <input
+                    type="number"
+                    id="idNumber"
+                    name="idNumber"
+                    data-testid="input-id-number"
+                    placeholder="Enter your ID number"
+                    min="1"
+                    required
+                    aria-label="ID Number input field"
+                />
+                <div id="idNumberError" class="error">Please enter a valid ID number</div>
+            </div>
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    data-testid="input-full-name"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                    aria-label="Full Name input field"
+                />
+                <div id="fullNameError" class="error">Please enter a valid name (2-100 characters)</div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" id="submitBtn" data-testid="button-submit">
+                    Generate Random Number
+                </button>
+                <button type="reset" id="resetBtn" data-testid="button-reset">
+                    Clear
+                </button>
+            </div>
+
+            <div id="loadingSpinner" class="loading">
+                <span class="spinner"></span>
+                <span>Generating random number...</span>
+            </div>
+        </form>
+
+        <div id="resultSection" class="result-section" data-testid="result-section">
+            <div class="result-item">
+                <span class="result-label">ID Number:</span>
+                <span class="result-value" id="resultId" data-testid="result-id">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Full Name:</span>
+                <span class="result-value" id="resultName" data-testid="result-name">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Generated Number:</span>
+                <span class="result-value" id="resultNumber" data-testid="result-random-number">-</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Generated at:</span>
+                <span class="result-value" id="resultTimestamp" data-testid="result-timestamp" style="font-size: 14px;">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/form.js"></script>
+</body>
+</html>

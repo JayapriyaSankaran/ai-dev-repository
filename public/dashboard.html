@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CSV Automation Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 CSV Automation Dashboard</h1>
+            <p>Automated Form Filling & Data Processing</p>
+        </div>
+
+        <div class="card">
+            <div class="info-box">
+                <h3>How it works:</h3>
+                <ul>
+                    <li>Upload a CSV file with ID and Name columns</li>
+                    <li>The system will automatically fill the form for each row</li>
+                    <li>Generated random numbers will be saved to a new CSV file</li>
+                    <li>Download your updated CSV with all results</li>
+                </ul>
+                <div class="sample-csv-tip">
+                    💡 Need a sample CSV? <a href="/dummy-data.csv" download>Download dummy-data.csv</a>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <span class="section-icon">📁</span>
+                Upload CSV File
+            </div>
+
+            <div class="upload-area" id="uploadArea" data-testid="upload-area">
+                <div class="upload-icon">📤</div>
+                <div class="upload-text">Drop your CSV file here or click to browse</div>
+                <div class="upload-subtext">Supported format: .csv (with ID and Name columns)</div>
+                <input type="file" id="csvFile" name="csvFile" accept=".csv" data-testid="input-csv-file">
+            </div>
+
+            <div class="file-info" id="fileInfo" data-testid="file-info">
+                <div class="file-name" id="fileName">File selected</div>
+                <div class="file-size" id="fileSize">Size: --</div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="processBtn" class="btn-primary" data-testid="button-process" disabled>
+                    🔄 Process CSV
+                </button>
+                <button type="button" id="clearBtn" class="btn-secondary" data-testid="button-clear">
+                    Clear
+                </button>
+            </div>
+
+            <div class="loading" id="loading" data-testid="loading-spinner">
+                <span class="spinner"></span>
+                <span id="loadingText">Processing CSV... This may take a moment</span>
+            </div>
+
+            <div class="progress-section" id="progressSection" data-testid="progress-section">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">Progress: 0%</div>
+            </div>
+
+            <div class="status-message" id="statusMessage" data-testid="status-message">
+                Status will appear here
+            </div>
+
+            <div class="results-preview" id="resultsPreview" data-testid="results-preview">
+                <div class="preview-title">Preview (First 5 Rows)</div>
+                <table class="result-table" id="previewTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Generated Number</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="download-section" id="downloadSection" data-testid="download-section">
+                <button type="button" id="downloadBtn" class="btn-success" data-testid="button-download">
+                    ⬇️ Download Updated CSV
+                </button>
+            </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>
